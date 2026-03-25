@@ -1,0 +1,31 @@
+
+
+    <!-- skills-hobbies.component.html -->
+<div class="row skills">
+  <div >
+    <section>
+      <div class="d-flex align-items-start mb-0" style="border-bottom: 2px solid black;">
+        <div class="bg-custom-yellow d-flex justify-content-center align-items-center" 
+             style="width: 40px; height: 40px; padding: 0;">
+          <i [class]="iconClass + ' text-black fs-4'"></i> 
+        </div>
+        <h2 class="h4 fw-bold text-uppercase mb-0 ms-2" style="margin-top: 0.5rem;">
+          {{ label }} 
+        </h2>
+      </div>
+
+      <div style="font-family: 'Inter', sans-serif; line-height: 1.4; padding: 0 15px;">
+        @for (item of items; track item) {
+  <div class="d-flex align-items-center mb-3" style="gap: 6px;">
+    <div style="width:10px;height:10px;background-color:#ffc107;"></div>
+    <span style="width:180px;font-weight:700;">{{ item.label }}</span>
+    <div style="width:120px;height:0.5rem;background-color:#e9ecef;">
+      <div [style.width.%]="item.progress" style="height:0.5rem;background-color:#ffc107;"></div>
+    </div>
+  </div>
+}
+      </div>
+
+    </section>
+  </div>
+</div>
