@@ -14,7 +14,7 @@ import { SkillAndHobbyComponent } from '../skills-hobbies/skills-hobbies';
 })
 export class SidebarComponent {
 public languages: SkillAndHobbyModel[] = [
-  new SkillAndHobbyModel("English", 100), // нет aria-valuenow → предполагаем 100%
+  new SkillAndHobbyModel("English", 100), 
   new SkillAndHobbyModel("French", 25),
   new SkillAndHobbyModel("Spanish", 25),
   new SkillAndHobbyModel("German", 25),
