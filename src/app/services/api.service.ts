@@ -4,7 +4,7 @@ import { Observable } from 'rxjs';
 import { JobExperienceModel } from '../models/job-experience-model';
 import { SkillAndHobbyModel } from '../models/skill-models';
 import { UserInfoModel } from '../models/user-models';
-
+import { RegisterModel } from '../models/register-models';
 
 @Injectable({
   providedIn: 'root'
@@ -29,6 +29,9 @@ export class ApiService {
   }
    createUser(user: UserInfoModel): Observable<any> {
     return this.http.post<any>(`${this.apiUrl}/createUser`, user);
+  }
+  registerUser(user: RegisterModel): Observable<any> {
+    return this.http.post<any>(`${this.apiUrl}/register`, user);
   }
 
 }

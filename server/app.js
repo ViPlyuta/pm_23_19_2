@@ -1,6 +1,7 @@
 const express = require('express');
 const fs = require('fs');  
-const path = require('path');  
+const path = require('path');
+const bcrypt = require('bcrypt');
 
 const app = express();
 app.use(express.json());
@@ -95,6 +96,28 @@ app.post('/createUser',(req,res)=>{
 
     res.status(201).json(user);
   });
+    });
+  });
+app.post('/register', async (req,res)=>{
+    const {login,password} = req.body;
+    const hashPassword = await bcrypt.hash(password,10);
+    let user = {login:login,password:hashPassword}
+    fs.readFile(filePath, 'utf8', (err, dataJson) => {
+    if (err) {
+      res.status(500).send('File parsing error');
+      return;
+    } 
+    let data = JSON.parse(dataJson);
+    data.users.push(user);
+    fs.writeFile(filePath, JSON.stringify(data, null, 2), (writeErr) => {
+            if (writeErr) {
+                return res.status(500).send('Error');
+            }
+
+    res.status(201).json(user);
+  });
+
+
  
 
 
