@@ -103,5 +103,14 @@
       "progress": 25
     }
   ],
-  "users": []
+  "users": [
+    {
+      "login": "test",
+      "password": "$2b$10$ejSYKYiEPKiKFZ7oR6cOquaeC5iHYHFz58jgGGwk49FyYaMJHCgv6"
+    },
+    {
+      "login": "test1",
+      "password": "$2b$10$FrgU3tGguyDT0ZdQn3NaneQbdw0WClTkVI2XJbYEW/M6rAOACZKa6"
+    }
+  ]
 }

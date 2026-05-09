@@ -5,6 +5,7 @@ import { JobExperienceModel } from '../models/job-experience-model';
 import { SkillAndHobbyModel } from '../models/skill-models';
 import { UserInfoModel } from '../models/user-models';
 import { RegisterModel } from '../models/register-models';
+import { LoginModel } from '../models/login-models';
 
 @Injectable({
   providedIn: 'root'
@@ -32,6 +33,13 @@ export class ApiService {
   }
   registerUser(user: RegisterModel): Observable<any> {
     return this.http.post<any>(`${this.apiUrl}/register`, user);
+  }
+
+  loginUser(user: LoginModel): Observable<any> {
+    return this.http.post<any>(`${this.apiUrl}/login`, user);
+  }
+  verifyToken(token: string): Observable<boolean> {
+    return this.http.post<boolean>(`${this.apiUrl}/checkToken`, { token });  
   }
 
 }

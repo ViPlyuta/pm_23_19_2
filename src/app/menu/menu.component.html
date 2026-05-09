@@ -1,0 +1,25 @@
+
+<nav class="nav ms-3">
+ 
+  <a routerLink="/" routerLinkActive="active" class="nav-link text-decoration-none">Home</a>
+  
+  <a routerLink="/summary" routerLinkActive="active" class="nav-link text-decoration-none">Summary</a>
+
+  <a routerLink="/createUser" routerLinkActive="active" class="nav-link text-decoration-none">Create user</a>
+
+  <a routerLink="/register" routerLinkActive="active" class="nav-link text-decoration-none">Registration</a>
+
+@if (isAuthenticated) {
+
+ <a   (click)="onLogout()" routerLinkActive="active" class="nav-link text-decoration-none">Logout</a>
+
+   }
+   @else {
+<a routerLink="/login" routerLinkActive="active" class="nav-link text-decoration-none">Login</a>
+
+   }
+
+
+  
+</nav>
+

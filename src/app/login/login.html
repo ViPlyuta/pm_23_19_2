@@ -1,0 +1,50 @@
+<div class="container create-user-form">
+  <h2>Login</h2>
+
+ 
+ @if (errorMessage) {
+ <div class="alert alert-danger">
+  {{ errorMessage }}
+</div>
+   }
+   @if (successMessage) {
+<div  class="alert alert-success">
+  {{ successMessage }}
+</div>
+   }
+
+
+  <form [formGroup]="loginForm" (ngSubmit)="loginUser()" class="needs-validation" novalidate>
+
+    <div class="form-group">
+      <label for="login">Login</label>
+      <input type="text" id="login" class="form-control" formControlName="login" required>
+      <div *ngIf="formControls['login'].touched && formControls['login'].invalid" class="text-danger">
+        <small *ngIf="formControls['login'].errors?.['required']">Login is required.</small>
+        <small *ngIf="formControls['login'].errors?.['minlength']">Login must be at least 3 characters long.</small>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label for="password">Password</label>
+      <input type="password" id="password" class="form-control" formControlName="password" required>
+     <div *ngIf="formControls['password'].touched && formControls['password'].invalid" class="text-danger">
+        <small *ngIf="formControls['password'].errors?.['required']">Password is required.</small>
+        <small *ngIf="formControls['password'].errors?.['minlength']">Password must be at least 6 characters long.</small>
+      </div>
+    </div>
+
+    <!--<div class="form-group">
+      <label for="confirmPassword">Confirm Password</label>
+      <input type="password" id="confirmPassword" class="form-control" formControlName="confirmPassword" required>
+      <div *ngIf="formControls['confirmPassword'].touched && formControls['confirmPassword'].invalid" class="text-danger">
+  <small *ngIf="formControls['confirmPassword'].errors?.['required']">Confirm password is required.</small>
+  <small *ngIf="formControls['confirmPassword'].errors?.['passwordMismatch']">Passwords do not match.</small>
+</div>
+    </div>-->
+
+    <button type="submit" class="btn btn-primary mt-3" [disabled]="loginForm.invalid">Login</button>
+  </form>
+
+  <!--<a href="/" class="btn btn-link">Summary</a>-->
+</div>
